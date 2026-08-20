@@ -1,0 +1,445 @@
+body {
+    width: 400px;
+    max-height: 600px;
+    overflow-y: auto;
+    margin: 0;
+}
+
+@import url('https://fonts.cdnfonts.com/css/minecraftia');
+
+:root {
+    --bg-dark: #07050d;
+    --card-dark: #100d21;
+    --card-border: #251d45;
+    --row-bg: #15112b;
+    --row-hover: #1f193f;
+    --accent-purple: #8b5cf6;
+    --accent-glow: rgba(139, 92, 246, 0.4);
+    --gold: #ffaa00;
+    --mc-font: 'Minecraftia', sans-serif;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #07050d; }
+::-webkit-scrollbar-thumb { background: #251d45; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-purple); }
+
+body {
+    margin: 0;
+    background-color: var(--bg-dark);
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-image: radial-gradient(circle at 50% 0%, #1a1038 0%, #07050d 75%);
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: rgba(16, 13, 33, 0.92);
+    backdrop-filter: blur(10px);
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--card-border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-family: var(--mc-font);
+    font-size: 0.95rem;
+    color: var(--gold);
+    text-shadow: 2px 2px #382400;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-box input {
+    background: #16122d;
+    border: 1px solid var(--card-border);
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 20px;
+    width: 130px;
+    font-size: 0.75rem;
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+.search-box input:focus {
+    width: 165px;
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.main-container { padding: 12px; }
+
+/* Compact Horizontal Mode Navigation Tabs */
+.mode-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+
+.tab-btn {
+    font-family: var(--mc-font);
+    background-color: var(--card-dark);
+    border: 1px solid var(--card-border);
+    color: #8c87b0;
+    padding: 6px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    font-size: 0.65rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.mode-icon {
+    width: 16px;
+    height: 16px;
+    image-rendering: pixelated;
+    object-fit: contain;
+}
+
+.tab-btn:hover {
+    color: #fff;
+    border-color: #43337a;
+    transform: translateY(-1px);
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    color: #fff;
+    border-color: #c4b5fd;
+    box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+/* Views Switcher */
+.mode-view { display: none; }
+.mode-view.active { display: block; }
+
+/* Leaderboard Player Cards */
+.leaderboard {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.player-card {
+    display: grid;
+    grid-template-columns: 32px 44px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--row-bg);
+    border-radius: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--card-border);
+    transition: all 0.2s ease;
+}
+
+.player-card:hover {
+    background-color: var(--row-hover);
+    border-color: #3f3273;
+}
+
+.rank {
+    font-family: var(--mc-font);
+    font-size: 0.8rem;
+    color: #726c99;
+    text-align: center;
+}
+
+.rank-1 .rank { color: #ffaa00; text-shadow: 0 0 10px rgba(255,170,0,0.6); }
+.rank-2 .rank { color: #d1d1d1; }
+.rank-3 .rank { color: #ff5555; }
+
+.avatar-wrapper {
+    width: 44px;
+    height: 44px;
+    background: #07050d;
+    border-radius: 8px;
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    image-rendering: pixelated;
+}
+
+.user-meta { display: flex; flex-direction: column; }
+.username { font-family: var(--mc-font); font-size: 0.75rem; color: #fff; }
+.title { font-size: 0.7rem; color: #8c87b0; }
+.pts { color: var(--gold); }
+
+.region-tag {
+    font-family: var(--mc-font);
+    font-size: 0.55rem;
+    color: #c4b5fd;
+    background: #0f0a24;
+    border: 1px solid #362963;
+    padding: 3px 6px;
+    border-radius: 6px;
+}
+
+.badges {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.badge {
+    background: #0c081c;
+    font-size: 0.68rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.badge.ht { border: 1px solid #ff9d00; color: #ff9d00; }
+.badge.lt { border: 1px solid #38bdf8; color: #38bdf8; }
+
+/* Tier Columns Layout */
+.tier-columns-wrapper {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 15px;
+    align-items: flex-start;
+}
+
+.tier-column {
+    min-width: 175px;
+    width: 195px;
+    flex-shrink: 0;
+    background-color: var(--card-dark);
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.tier-header {
+    font-family: var(--mc-font);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    font-size: 0.72rem;
+    color: #fff;
+    text-shadow: 1px 1px #000;
+}
+
+.tier-count {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.6rem;
+}
+
+.tier-1-hdr { background: linear-gradient(135deg, #990000, #4d0000); }
+.tier-2-hdr { background: linear-gradient(135deg, #3f4045, #1f2024); }
+.tier-3-hdr { background: linear-gradient(135deg, #b86e00, #6e4200); }
+.tier-4-hdr { background: linear-gradient(135deg, #661e91, #360c52); }
+.tier-5-hdr { background: linear-gradient(135deg, #184b7a, #0b233b); }
+
+.player-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px;
+    max-height: 68vh;
+    overflow-y: auto;
+}
+
+.tier-player-item {
+    display: flex;
+    align-items: center;
+    background-color: var(--row-bg);
+    border: 1px solid #1a1536;
+    padding: 6px 8px;
+    border-radius: 6px;
+    gap: 8px;
+}
+
+.tier-player-item img {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    image-rendering: pixelated;
+}
+
+.player-name {
+    font-family: var(--mc-font);
+    font-size: 0.65rem;
+    flex-grow: 1;
+    color: #e0e0e0;
+}
+
+.sub-tag {
+    font-size: 0.6rem;
+    font-weight: bold;
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+.sub-tag.ht { color: #ff9d00; background: rgba(255, 157, 0, 0.15); }
+.sub-tag.lt { color: #38bdf8; background: rgba(56, 189, 248, 0.15); }
+
+/* Floating Pill Button */
+.fab-pill {
+    font-family: var(--mc-font);
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.9), rgba(109, 40, 217, 0.9));
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    border: 1px solid rgba(196, 181, 253, 0.5);
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 0.68rem;
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.35);
+    cursor: pointer;
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+}
+
+.fab-pill:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 28px rgba(139, 92, 246, 0.5);
+    border-color: #ffffff;
+}
+
+.plus-icon {
+    width: 14px;
+    height: 14px;
+}
+
+/* Modal Popup */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(4, 2, 8, 0.85);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal-card {
+    background: var(--card-dark);
+    border: 2px solid var(--card-border);
+    padding: 22px;
+    border-radius: 16px;
+    width: 88%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; }
+.modal-header h3 { font-family: var(--mc-font); margin: 0; font-size: 0.85rem; color: var(--gold); }
+.close-x { font-size: 1.2rem; color: #8c87b0; cursor: pointer; }
+
+.input-group { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.input-row { display: flex; gap: 10px; }
+.input-group label { font-size: 0.68rem; color: #8c87b0; }
+
+.modal-card input, .modal-card select {
+    background: #16122d;
+    border: 1px solid var(--card-border);
+    color: #fff;
+    padding: 9px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    outline: none;
+}
+
+.modal-actions { display: flex; gap: 10px; margin-top: 6px; }
+
+.btn-primary {
+    font-family: var(--mc-font);
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    flex: 1;
+    font-size: 0.65rem;
+    cursor: pointer;
+}
+
+.btn-secondary {
+    font-family: var(--mc-font);
+    background: #21193f;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.65rem;
+    cursor: pointer;
+}
+/* Delete Button Styling */
+.btn-delete {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #ef4444;
+    border-radius: 6px;
+    padding: 4px 8px;
+    font-size: 0.65rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-delete:hover {
+    background: #ef4444;
+    color: #ffffff;
+    border-color: #ef4444;
+}
+
+/* Position delete button in main cards */
+.player-card .btn-delete {
+    grid-column: span 2;
+    justify-self: end;
+    margin-top: 4px;
+}
+
+/* Position delete button in tier column items */
+.tier-player-item .btn-delete {
+    padding: 2px 5px;
+    font-size: 0.55rem;
+    margin-left: 4px;
+}

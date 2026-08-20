@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "SM TierList",
+  "version": "1.0",
+  "description": "Minecraft Gamemode TierList and Player Tracker",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "SM TierList"
+  },
+  "permissions": [
+    "storage"
+  ]
+}

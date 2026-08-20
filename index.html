@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sm TierList</title>
+    <!-- Minecraft Pixel Font -->
+    <link href="https://fonts.cdnfonts.com/css/minecraftia" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navbar -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">⚔️</span> SM TIERLIST
+        </div>
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Search player...">
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Compact Horizontal Gamemode Navigation Tabs -->
+        <div class="mode-tabs">
+            <button class="tab-btn active" data-mode="overall">
+                <img src="https://minecraft.wiki/images/Nether_Star_JE2_BE2.png" class="mode-icon" alt="Overall">
+                Overall
+            </button>
+            <button class="tab-btn" data-mode="mace">
+                <img src="https://minecraft.wiki/images/Mace_JE1_BE1.png" class="mode-icon" alt="Mace">
+                Mace
+            </button>
+            <button class="tab-btn" data-mode="sword">
+                <img src="https://minecraft.wiki/images/Diamond_Sword_JE3_BE3.png" class="mode-icon" alt="Sword">
+                Sword
+            </button>
+            <button class="tab-btn" data-mode="ltms">
+                <img src="https://minecraft.wiki/images/Netherite_Axe_JE2_BE2.png" class="mode-icon" alt="LTMs">
+                LTMs
+            </button>
+            <button class="tab-btn" data-mode="vanilla">
+                <img src="https://minecraft.wiki/images/End_Crystal_JE2_BE2.png" class="mode-icon" alt="Vanilla">
+                Vanilla
+            </button>
+            <button class="tab-btn" data-mode="uhc">
+                <img src="https://minecraft.wiki/images/Golden_Apple_JE2_BE2.png" class="mode-icon" alt="UHC">
+                UHC
+            </button>
+            <button class="tab-btn" data-mode="pot">
+                <img src="https://minecraft.wiki/images/Splash_Potion_of_Healing_JE2_BE2.png" class="mode-icon" alt="Pot">
+                Pot
+            </button>
+            <button class="tab-btn" data-mode="nethop">
+                <img src="https://minecraft.wiki/images/Netherite_Chestplate_JE2_BE2.png" class="mode-icon" alt="NethOP">
+                NethOP
+            </button>
+            <button class="tab-btn" data-mode="smp">
+                <img src="https://minecraft.wiki/images/Totem_of_Undying_JE2_BE2.png" class="mode-icon" alt="SMP">
+                SMP
+            </button>
+        </div>
+
+        <!-- 1. OVERALL LEADERBOARD VIEW -->
+        <div id="view-overall" class="mode-view active">
+            <div class="leaderboard" id="leaderboard-container"></div>
+        </div>
+
+        <!-- 2. GAMEMODE COLUMN VIEWS -->
+        <div id="view-mace" class="mode-view"><div class="tier-columns-wrapper" data-mode-columns="mace"></div></div>
+        <div id="view-sword" class="mode-view"><div class="tier-columns-wrapper" data-mode-columns="sword"></div></div>
+        <div id="view-ltms" class="mode-view"><div class="tier-columns-wrapper" data-mode-columns="ltms"></div></div>
+        <div id="view-vanilla" class="mode-view"><div class="tier-columns-wrapper" data-mode-columns="vanilla"></div></div>
+        <div id="view-uhc" class="mode-view"><div class="tier-columns-wrapper" data-mode-columns="uhc"></div></div>
+        <div id="view-pot" class="mode-view"><div class="tier-columns-wrapper" data-mode-columns="pot"></div></div>
+        <div id="view-nethop" class="mode-view"><div class="tier-columns-wrapper" data-mode-columns="nethop"></div></div>
+        <div id="view-smp" class="mode-view"><div class="tier-columns-wrapper" data-mode-columns="smp"></div></div>
+    </div>
+
+    <!-- Floating Bar Button -->
+    <button id="open-modal-btn" class="fab-pill">
+        <svg class="plus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Add Player</span>
+    </button>
+
+    <!-- Modal Form Overlay -->
+    <div id="player-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Add New Player</h3>
+                <span id="modal-close-x" class="close-x">&times;</span>
+            </div>
+            
+            <div class="input-group">
+                <label>Minecraft Username</label>
+                <input type="text" id="input-username" placeholder="e.g. Steve">
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Title</label>
+                    <input type="text" id="input-title" placeholder="Combat Cadet">
+                </div>
+                <div class="input-group">
+                    <label>Points</label>
+                    <input type="number" id="input-points" placeholder="44">
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Region</label>
+                    <input type="text" id="input-region" placeholder="AS, NA, EU">
+                </div>
+                <div class="input-group">
+                    <label>Tier Level</label>
+                    <select id="input-tier">
+                        <option value="1">Tier 1</option>
+                        <option value="2">Tier 2</option>
+                        <option value="3" selected>Tier 3</option>
+                        <option value="4">Tier 4</option>
+                        <option value="5">Tier 5</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label>Gamemode</label>
+                    <select id="input-gamemode">
+                        <option value="mace">🔨 Mace</option>
+                        <option value="sword">🗡️ Sword</option>
+                        <option value="ltms">⚔️ LTMs</option>
+                        <option value="vanilla">🔮 Vanilla</option>
+                        <option value="uhc">❤️ UHC</option>
+                        <option value="pot">🧪 Pot</option>
+                        <option value="nethop">🛡️ NethOP</option>
+                        <option value="smp">🟢 SMP</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Sub-Tier</label>
+                    <select id="input-subtier">
+                        <option value="HT">High Tier (HT)</option>
+                        <option value="LT">Low Tier (LT)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button id="save-player-btn" class="btn-primary">Save Player</button>
+                <button id="close-modal-btn" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
